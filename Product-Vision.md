@@ -1,5 +1,3 @@
-# Product Vision
-
 `spod` is an operational Precise Orbit Determination product built on top of the Siderust scientific ecosystem.
 
 Its purpose is not to provide another collection of astrodynamics algorithms.
