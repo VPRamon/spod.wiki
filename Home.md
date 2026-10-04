@@ -1,90 +1,91 @@
-# SPOD
+<html><head></head><body><h1><span>SPOD</span></h1><h2><span>Operational Precise Orbit Determination</span></h2><p><strong><span>From tracking data to precise orbits, quality assessment, and reproducible results.</span></strong></p><p><code><span>spod</span></code><span> turns spacecraft tracking data, mission information, and supporting products into complete operational POD workflows, using </span><a href="https://github.com/Siderust/siderust"><span>Siderust</span></a><span> as its scientific foundation.</span></p><div><hr></div><h2><span>The idea</span></h2><p><span>A POD system is more than an estimator.</span></p><p><span>It must connect observations, mission knowledge, scientific models, quality assessment, products, and provenance into one coherent process.</span></p><pre><code><span>                      mission information
+                              +
+                      supporting products
+                              +
+                      tracking observations
+                              |
+                              v
+                    ┌───────────────────┐
+                    │                   │
+                    │       spod        │
+                    │                   │
+                    │  operational POD  │
+                    │                   │
+                    └─────────┬─────────┘
+                              |
+            ┌─────────────────┼─────────────────┐
+            |                 |                 |
+            v                 v                 v
+      precise orbit     quality result     provenance</span></code></pre><p><span>The goal is simple:</span></p><blockquote><p><strong><span>Provide the information needed for orbit determination and receive a precise orbit that can be understood, trusted, and reproduced.</span></strong></p></blockquote><div><hr></div><h2><span>spod + Siderust</span></h2><p><span>The two projects solve different parts of the same problem.</span></p>
+Siderust | spod
+-- | --
+Astrodynamics | POD workflows
+Propagation | Mission configuration
+Force models | Processing orchestration
+Observation models | Operational quality policy
+Orbit estimation | Products and artifacts
+Frames and time | Provenance
+Standard formats | External interfaces
+Scientific building blocks | Operational outcomes
 
-**Operational Precise Orbit Determination workflows built on Siderust.**
+<div><hr></div><h2><span>Explore the wiki</span></h2><h3><span>Product</span></h3><ul><li><p><span>[<span>[spod and Siderust]</span>]</span></p></li><li><p><span>[<span>[Users and Roles]</span>]</span></p></li></ul><h3><span>Core use cases</span></h3><ul><li><p><span>[<span>[Operational GNSS POD]</span>]</span></p></li><li><p><span>[<span>[Independent Orbit Validation]</span>]</span></p></li><li><p><span>[<span>[Mission Commissioning]</span>]</span></p></li><li><p><span>[<span>[Historical Reprocessing]</span>]</span></p></li><li><p><span>[<span>[Fleet and Constellation POD]</span>]</span></p></li><li><p><span>[<span>[Processing Classes]</span>]</span></p></li></ul><h3><span>Extensions</span></h3><ul><li><p><span>[<span>[Reference Use Cases]</span>]</span></p></li></ul><div><hr></div><h2><span>Project</span></h2><p><strong><span>Product goal</span></strong></p><blockquote><p><span>Make precise orbit determination operational, reproducible, and understandable.</span></p></blockquote><ul><li><p><a href="https://github.com/VPRamon/spod"><span>Source code</span></a></p></li><li><p><a href="https://github.com/Siderust/siderust"><span>Siderust</span></a></p></li></ul></body></html># spod
 
-`spod` is a product for turning spacecraft tracking data, mission information, and supporting datasets into **precise orbit solutions with quality assessment and reproducible provenance**.
+## Operational Precise Orbit Determination
 
-It builds on the scientific capabilities provided by [[Siderust](https://github.com/Siderust/siderust)](https://github.com/Siderust/siderust) and focuses on making Precise Orbit Determination usable as an operational workflow rather than as a collection of individual algorithms.
+**From tracking data to precise orbits, quality assessment, and reproducible results.**
+
+`spod` turns spacecraft tracking data, mission information, and supporting products into complete operational POD workflows, using [[Siderust](https://github.com/Siderust/siderust)](https://github.com/Siderust/siderust) as its scientific foundation.
 
 ---
 
-## What is spod?
+## The idea
 
-Precise Orbit Determination involves much more than solving an estimation problem.
+A POD system is more than an estimator.
 
-An operational POD process must bring together:
-
-- spacecraft tracking observations;
-- precise reference products and auxiliary data;
-- mission-specific configuration;
-- physical and measurement models;
-- orbit estimation;
-- quality assessment;
-- orbit-product generation;
-- provenance and reproducibility.
-
-`spod` provides the layer that connects these elements into complete, repeatable workflows.
-
-Conceptually:
+It must connect observations, mission knowledge, scientific models, quality assessment, products, and provenance into one coherent process.
 
 ```text
-tracking data
-     +
-mission information
-     +
-supporting products
-        |
-        v
-      spod
-        |
-        +-- prepare and validate the run
-        +-- orchestrate POD processing
-        +-- evaluate the solution
-        +-- generate products
-        +-- record provenance
-        |
-        v
-precise orbit
-quality assessment
-products
-reproducible run record
+                      mission information
+                              +
+                      supporting products
+                              +
+                      tracking observations
+                              |
+                              v
+                    ┌───────────────────┐
+                    │                   │
+                    │       spod        │
+                    │                   │
+                    │  operational POD  │
+                    │                   │
+                    └─────────┬─────────┘
+                              |
+            ┌─────────────────┼─────────────────┐
+            |                 |                 |
+            v                 v                 v
+      precise orbit     quality result     provenance
 ```
 
-The goal is for users to work with **POD workflows and outcomes**, rather than having to assemble every scientific component themselves.
+The goal is simple:
+
+> **Provide the information needed for orbit determination and receive a precise orbit that can be understood, trusted, and reproduced.**
 
 ---
 
-## spod and Siderust
+## spod + Siderust
 
-`spod` and Siderust have complementary roles.
+The two projects solve different parts of the same problem.
 
-### Siderust
-
-Siderust provides reusable scientific and numerical capabilities such as:
-
-- astrodynamics;
-- propagation;
-- force models;
-- observation models;
-- orbit estimation;
-- reference frames and time systems;
-- standard space and geodesy formats;
-- reusable quality-control calculations.
-
-### spod
-
-`spod` turns those capabilities into operational POD workflows.
-
-Its concerns include:
-
-- mission and run configuration;
-- workflow orchestration;
-- data preparation;
-- quality policy;
-- products and artifacts;
-- provenance;
-- repeatable execution;
-- user and system interfaces.
+| Siderust | spod |
+|---|---|
+| Astrodynamics | POD workflows |
+| Propagation | Mission configuration |
+| Force models | Processing orchestration |
+| Observation models | Operational quality policy |
+| Orbit estimation | Products and artifacts |
+| Frames and time | Provenance |
+| Standard formats | External interfaces |
+| Scientific building blocks | Operational outcomes |
 
 In short:
 
@@ -94,121 +95,140 @@ See [[spod and Siderust]].
 
 ---
 
-## Who is spod for?
+## The core workflow
 
-`spod` is intended for users and organizations that need repeatable, auditable orbit-determination workflows, including:
+The primary `spod` use case is precise orbit determination from onboard GNSS observations.
 
-- satellite operators;
-- Earth-observation missions;
-- constellation operators;
-- flight-dynamics and POD teams;
-- ground-segment integrators;
-- scientific missions;
-- mission commissioning teams;
-- independent orbit-validation activities.
+```text
+ onboard GNSS
+ observations
+      |
+      |        precise GNSS products
+      |               |
+      |        mission information
+      |               |
+      └───────┬───────┘
+              |
+              v
+         ┌─────────┐
+         │  spod   │
+         └────┬────┘
+              |
+      ┌───────┼────────┐
+      |       |        |
+      v       v        v
+    orbit   quality  provenance
+```
 
-See [[Users and Personas]].
+The user should not have to manually assemble every parser, model, estimator, quality check, and output convention around the scientific engine.
 
----
-
-## Core use cases
-
-The product is defined primarily through its use cases.
-
-### [[Operational GNSS POD]]
-
-Use onboard GNSS observations and supporting precise products to generate a precise spacecraft orbit with quality assessment and provenance.
-
-### [[Independent Orbit Validation]]
-
-Evaluate an existing orbit solution against independent references and produce a reproducible assessment of its quality.
-
-### [[Mission Commissioning]]
-
-Use tracking and orbit-processing results to assess whether a newly commissioned spacecraft and its POD chain are behaving as expected.
-
-### [[Historical Reprocessing]]
-
-Reprocess historical mission data using a controlled processing definition while preserving reproducibility across long data spans.
-
-### [[Fleet and Constellation POD]]
-
-Apply consistent POD processing across multiple spacecraft while preserving the identity, configuration, products, and quality of each individual run.
-
-### [[Processing Classes]]
-
-Support different operational processing objectives, such as rapid and final orbit generation, while making their data and quality policies explicit.
+See [[Operational GNSS POD]].
 
 ---
 
-## Reference use cases
+## Use cases
 
-Some missions or scientific scenarios are valuable demonstrations of how the platform can be extended without becoming part of the core product.
+`spod` is defined by the operational problems it is intended to solve.
 
-These are documented separately as reference use cases.
-
-See [[Reference Use Cases]].
+| Use case | Goal |
+|---|---|
+| [[Operational GNSS POD]] | Turn onboard GNSS observations into precise spacecraft orbits with explicit quality and provenance. |
+| [[Independent Orbit Validation]] | Evaluate an existing orbit against independent references and produce reproducible evidence of its quality. |
+| [[Mission Commissioning]] | Determine whether tracking, receiver behaviour, processing, and orbit quality are ready for operations. |
+| [[Historical Reprocessing]] | Regenerate historical orbit products consistently under a controlled processing definition. |
+| [[Fleet and Constellation POD]] | Apply the same POD principles across many spacecraft without losing per-spacecraft traceability. |
+| [[Processing Classes]] | Make trade-offs between timeliness, data availability, and product quality explicit. |
+| [[Reference Use Cases]] | Explore specialized missions and extension patterns without turning every experiment into core product functionality. |
 
 ---
 
-## Product principles
+## Who is it for?
+
+`spod` is designed around operational roles rather than around library users.
+
+| Role | Primary concern |
+|---|---|
+| Satellite operator | Is there a usable orbit available? |
+| Flight dynamics / POD engineer | Why does this solution have this quality? |
+| Ground-segment integrator | Can POD be integrated as a predictable processing service? |
+| Mission commissioning team | Is the tracking and POD chain behaving correctly? |
+| Constellation operator | Can the same workflow scale across many spacecraft? |
+| Independent validator | How good is this orbit, and what evidence supports that conclusion? |
+
+See [[Users and Roles]].
+
+---
+
+## What makes spod different?
+
+`spod` is not intended to be another general-purpose astrodynamics toolkit.
+
+Its focus is the layer around the science:
+
+```text
+                    scientific capability
+                           Siderust
+                              |
+                              v
+                     ┌────────────────┐
+                     │                │
+                     │      spod      │
+                     │                │
+                     └───────┬────────┘
+                             |
+          ┌──────────────────┼──────────────────┐
+          |                  |                  |
+          v                  v                  v
+      repeatable          explicit          operational
+      workflows           quality           integration
+```
+
+Three ideas are central.
 
 ### Workflow over toolkit
 
-`spod` should expose meaningful operational workflows rather than duplicate a general-purpose astrodynamics API.
-
-### Reusable science belongs in Siderust
-
-Scientific functionality that is useful independently of `spod` should be implemented in the appropriate reusable Siderust component.
+Users should work with meaningful POD workflows and outcomes, rather than manually composing every scientific primitive.
 
 ### Quality is part of the result
 
-Producing an orbit is not enough.
+A successfully computed orbit is not automatically an acceptable orbit.
 
-A POD workflow should also make it possible to understand whether that orbit is suitable for its intended purpose.
+`spod` should make that distinction visible.
 
-### Reproducibility matters
+```text
+processing       SUCCEEDED
+estimation       CONVERGED
+orbit quality    PASS / WARNING / FAIL
+```
 
-A result should be traceable to the data, configuration, models, and processing decisions that produced it.
+### Reproducibility is part of correctness
 
-### Unsupported behavior should be explicit
-
-The product should not silently ignore unsupported inputs, configuration, or processing options.
-
-### Mission-specific functionality should stay isolated
-
-A specialized mission can be supported as a use case or extension without permanently enlarging the core product surface.
+An orbit product should remain connected to the observations, mission information, processing definition, and scientific choices that produced it.
 
 ---
 
-## About this wiki
+## Core product boundaries
 
-This wiki describes the **intended product and its use cases**.
+`spod` should remain focused.
 
-It is deliberately not a record of:
-
-- current implementation status;
-- open engineering work;
-- repository internals;
-- individual modules or dependencies;
-- temporary architectural migrations.
-
-Those belong in the repository, issues, pull requests, and technical documentation.
-
-The wiki should remain useful even as the implementation evolves.
+| Not the goal | Instead |
+|---|---|
+| Another astrodynamics library | Reuse Siderust |
+| A mirror of every Siderust API | Expose meaningful workflows |
+| A home for every mission experiment | Use reference use cases |
+| A collection of bespoke POD scripts | Build reusable operational processes |
+| A black box that only emits an orbit | Emit quality and provenance with the result |
 
 ---
 
-## Wiki
+## Explore the wiki
 
 ### Product
 
-- [[What is spod]]
 - [[spod and Siderust]]
-- [[Users and Personas]]
-- [[Product Principles]]
+- [[Users and Roles]]
 
-### Use cases
+### Core use cases
 
 - [[Operational GNSS POD]]
 - [[Independent Orbit Validation]]
@@ -216,25 +236,18 @@ The wiki should remain useful even as the implementation evolves.
 - [[Historical Reprocessing]]
 - [[Fleet and Constellation POD]]
 - [[Processing Classes]]
+
+### Extensions
+
 - [[Reference Use Cases]]
-
-### Concepts
-
-- [[Mission]]
-- [[POD Run]]
-- [[Processing Baseline]]
-- [[Orbit Products]]
-- [[Quality and Validation]]
-- [[Provenance]]
 
 ---
 
 ## Project
 
-Source code and development:
+**Product goal**
 
-https://github.com/VPRamon/spod
+> Make precise orbit determination operational, reproducible, and understandable.
 
-Scientific foundation:
-
-https://github.com/Siderust/siderust
+- [[Source code](https://github.com/VPRamon/spod)](https://github.com/VPRamon/spod)
+- [[Siderust](https://github.com/Siderust/siderust)](https://github.com/Siderust/siderust)
